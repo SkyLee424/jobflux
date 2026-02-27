@@ -1,0 +1,33 @@
+insert into jobflux_service.tb_skill_dimensions (id, name, cn_name, description)
+values  (1, 'Technical Depth', '专业技术深度', '评估用户在特定职业领域内的知识积累、理解深度与专业精度，体现其“内功”。'),
+        (2, 'Cognitive & Logical Ability', '逻辑思维能力', '评估用户在面对复杂问题时的思考方式、推理过程及表达条理，体现其思维成熟度与问题解决能力。'),
+        (3, 'Communication & Interpersonal', '沟通表达能力', '评估用户在模拟面试过程中的语言表达质量、互动效率以及专业沟通能力。'),
+        (4, 'Practical Experience', '工程实战经验', '通过用户对项目与实践经历的描述，评估其将技术落地、解决真实问题的能力。'),
+        (5, 'Behavioral & Professionalism', '职业行为素质', '评估用户在面试与职场场景中的心理素质、职业态度及长期发展潜力。');
+
+insert into jobflux_service.tb_skill_tags (id, dimension_id, name, cn_name, description)
+values  (1, 1, 'Core Theory', '基础理论功底', '对算法、数据结构、OS、网络、数据库等核心理论的理解，能解释原理而非仅停留在使用层面。'),
+        (2, 1, 'Tech Stack Proficiency', '技术栈熟练度', '对主流技术栈（如 Golang, Java, React 等）及工具的掌握程度、最佳实践及典型场景。'),
+        (3, 1, 'Architecture Design', '架构设计思维', '具备系统化、模块化设计能力，理解系统组成、职责划分及模块协作。'),
+        (4, 1, 'Cutting-edge Technology', '前沿技术感知', '对新技术（云原生、AI等）的关注度与持续更新意识。'),
+        (5, 1, 'Tech Selection', '技术选型能力', '结合业务、团队与成本对方案进行权衡取舍，而非盲目追新。'),
+        (6, 2, 'Analysis & Decomposition', '分析拆解能力', '将复杂问题拆分，识别核心矛盾与关键变量，并逐步推进解决。'),
+        (7, 2, 'Reasoning Rigor', '推理严谨性', '论据与结论间逻辑清晰，推导过程合理，无明显跳跃或自相矛盾。'),
+        (8, 2, 'Structured Expression', '结构化表达', '采用清晰结构回答，如“总分总”、时间线、因果链或 STAR 法则。'),
+        (9, 2, 'Critical Thinking', '批判性思维', '对方案进行优缺点评估，理解适用边界，而非给出单一绝对答案。'),
+        (10, 2, 'Abstraction & Modeling', '抽象与建模能力', '将具体问题上升为抽象模型或通用模式（如设计模式、通用算法思想）。'),
+        (11, 3, 'Semantic Understanding', '语义理解力', '准确理解面试官意图，避免答非所问或过度延伸。'),
+        (12, 3, 'Oral Fluency', '口头表达流畅度', '语言组织自然顺畅，逻辑清晰，较少停顿、重复或混乱。'),
+        (13, 3, 'Communication Empathy', '沟通共情力', '表现出良好的互动意识，能根据反馈及时调整回答方向。'),
+        (14, 3, 'Technical Terminology', '专业术语运用', '准确恰当使用行业术语，既不生硬堆砌，也不过度口语化。'),
+        (15, 3, 'Info Compression', '信息压缩与重点表达', '在有限时间内突出关键信息，说重点、讲价值，避免冗余。'),
+        (16, 4, 'Scenario Design', '场景方案设计', '针对具体业务背景提出合理方案，体现对需求与约束条件的理解。'),
+        (17, 4, 'Performance Optimization', '性能优化意识', '关注性能、资源消耗、稳定性与扩展性，并具备基本优化思路。'),
+        (18, 4, 'Troubleshooting', '故障处理能力', '能描述清晰的线上/开发问题定位思路、排查过程与解决方案。'),
+        (19, 4, 'Engineering Standards', '协作与工程规范', '理解团队协作、代码规范、版本管理、CI/CD 及工程纪律。'),
+        (20, 4, 'Project Retrospective', '项目复盘与总结能力', '对已完成项目进行反思，总结经验教训并提出改进方向。'),
+        (21, 5, 'Stress Resilience', '抗压应变能力', '面对不熟悉或高压问题时保持情绪稳定，理性思考并合理回应。'),
+        (22, 5, 'Learning Drive', '学习进化动力', '展现持续学习的意愿与行动力，具备自我提升的内在驱动。'),
+        (23, 5, 'Professional Ethics', '职业伦理与态度', '对工作责任、职业道德、数据安全及企业文化具备基本认同。'),
+        (24, 5, 'Goal Orientation', '目标导向意识', '执行任务时关注结果与价值，而非仅完成表面工作。'),
+        (25, 5, 'Self-Awareness', '自我认知与定位', '对自身能力边界、优缺点有清晰认知，职业期望符合阶段性特征。');

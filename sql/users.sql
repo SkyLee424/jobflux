@@ -1,0 +1,2 @@
+insert into jobflux_service.tb_users (id, username, password_hash, email, created_at, updated_at, is_admin)
+values  (1, 'admin', '$2a$10$A3EBnJv7ZKF7zNau88GaGut.hni8TxiGg3mnvPIei.lXhiRYuSo6.', 'admin@jobflux.com', now(), now(), 1);

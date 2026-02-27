@@ -1,0 +1,133 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.1
+    container_name: jobflux-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: jobflux_service
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d
+    networks:
+      - jobflux-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: jobflux-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - jobflux-network
+
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    container_name: jobflux-minio
+    restart: always
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+    volumes:
+      - ./data/minio:/data
+    environment:
+      MINIO_ROOT_USER: ak-123456
+      MINIO_ROOT_PASSWORD: sk-123456
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+    networks:
+      - jobflux-network
+
+  create-bucket:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    container_name: jobflux-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set myminio http://minio:9000 ak-123456 sk-123456;
+      /usr/bin/mc mb myminio/jobflux || true;
+      /usr/bin/mc anonymous set public myminio/jobflux;
+      exit 0;
+      "
+    networks:
+      - jobflux-network
+
+  jobflux-basic-service:
+    image: skyleeee/jobflux-basic-service:latest
+    container_name: jobflux-basic-service
+    restart: always
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_healthy
+    ports:
+      - "16657:6657"
+    volumes:
+      - ./conf:/app/conf
+    environment:
+      - TZ=Asia/Shanghai
+      - GIN_MODE=release
+    networks:
+      - jobflux-network
+
+  jobflux-cognitive-service:
+    image: skyleeee/jobflux-cognitive-service:latest
+    container_name: jobflux-cognitive-service
+    restart: always
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_healthy
+    ports:
+      - "16658:6657"
+    volumes:
+      - ./conf:/app/conf
+    environment:
+      - TZ=Asia/Shanghai
+      - GIN_MODE=release
+    networks:
+      - jobflux-network
+
+  jobflux-board:
+    image: skyleeee/jobflux-board:latest
+    container_name: jobflux-board
+    restart: always
+    depends_on:
+      - jobflux-basic-service
+      - jobflux-cognitive-service
+    ports:
+      - "8080:8080"
+    environment:
+      - BASIC_SERVICE_URL=http://jobflux-basic-service:6657/jobflux-service
+      - COGNITIVE_SERVICE_URL=http://jobflux-cognitive-service:6657/jobflux-service
+    networks:
+      - jobflux-network
+
+networks:
+  jobflux-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

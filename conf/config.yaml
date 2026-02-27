@@ -1,0 +1,81 @@
+# Log configuration
+log:
+  # Path is the log file path.
+  path: "logs/app.log"
+  # DevelopMode enables development mode for logging.
+  develop_mode: false
+  # Level is the log level (e.g., -1:Trace, 0:Debug, 1:Info, 2:Warn, 3:Error).
+  level: 2
+  # Console enables console logging.
+  console: true
+  # MaxSize is the maximum size of the log file in megabytes.
+  max_size: 100
+  # MaxBackups is the maximum number of old log files to retain.
+  max_backups: 3
+  # Compress enables compression of old log files.
+  compress: true
+
+# Database connection configuration
+db:
+  # Host is the database host.
+  host: "mysql"
+  # Port is the database port.
+  port: 3306
+  # Username is the database username.
+  username: "root"
+  # Password is the database password.
+  password: "root_password"
+  # Database is the database name.
+  database: "jobflux_service"
+  # Charset is the database charset.
+  charset: "utf8mb4"
+
+# Redis connection configuration
+redis:
+  # Host is the database host.
+  host: "redis"
+  # Port is the database port.
+  port: 6379
+  # Password is the database password.
+  password: ""
+  # Database is the database name.
+  database: 0
+  # PoolSize is the connection pool size.
+  pool_size: 1024
+
+# Object storage configuration (e.g., MinIO, S3-compatible storage)
+object_storage:
+  # Endpoint is the object storage service endpoint URL.
+  endpoint: "minio:9000"
+  # PublicEndpoint is the externally accessible MinIO address.
+  public_endpoint: "localhost:19000"
+  # AccessKey is the access key for authentication.
+  access_key: "ak-123456"
+  # SecretKey is the secret key for authentication.
+  secret_key: "sk-123456"
+  # BucketName is the name of the storage bucket.
+  bucket_name: "jobflux"
+  # Region is the geographical region for the storage service.
+  region: "ap-shangai"
+  # UseSSL enables SSL/TLS connection for secure communication.
+  use_ssl: false
+
+# Service configuration
+service:
+  # Lang is the service language (e.g., "en", "zh").
+  lang: "en"
+  # BasicPort is the service port.
+  basic_port: 6657
+  # Cognitive is the service port.
+  cognitive_port: 6657
+  # FrontendPath is the url to the frontend project.
+  frontend_path: "http://jobflux-board:8080"
+
+  # Token configuration for generation and validation.
+  token:
+    # ExpireDuration is the duration after which the token expires in second.
+    expire_duration: 86400
+    # PrivateKey is the private key used for token signing.
+    private_key: "your-secret-key"
+    # Issuer is the token issuer.
+    issuer: "jobflux-service"

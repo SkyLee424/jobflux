@@ -1,0 +1,66 @@
+<svg
+  width="800"
+  height="200"
+  viewBox="0 0 800 200"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <!-- 背景渐变：调整为更纯粹、更深邃的黑灰色 -->
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1A1A" /> <!-- 深碳灰 -->
+      <stop offset="100%" stop-color="#050505" /> <!-- 极黑 -->
+    </linearGradient>
+
+    <!-- Logo 渐变：保持高亮对比 -->
+    <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#A3A3A3" />
+    </linearGradient>
+  </defs>
+
+  <!-- 背景：更黑的圆角长方形 -->
+  <rect width="800" height="200" rx="12" fill="url(#bgGradient)" />
+
+  <!-- 整体内容组居中 -->
+  <g transform="translate(285, 74)">
+    
+    <!-- 终端图标 -->
+    <g>
+      <rect 
+        x="0" y="0" 
+        width="52" height="52" 
+        rx="12" 
+        stroke="url(#logoGradient)" 
+        stroke-width="3" 
+        fill="none"
+      />
+      
+      <g fill="url(#logoGradient)">
+        <path 
+          d="M16 17 L25 26 L16 35" 
+          stroke="url(#logoGradient)" 
+          stroke-width="3.5" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          fill="none"
+        />
+        <!-- 光标：稍微加长了一点点，更有终端感 -->
+        <rect x="28" y="32" width="12" height="4" rx="1" />
+      </g>
+    </g>
+
+    <!-- JobFlux 文字 -->
+    <text
+      x="74"
+      y="26"
+      dominant-baseline="central"
+      font-family="Inter, system-ui, -apple-system, sans-serif"
+      font-weight="700"
+      font-size="42"
+      fill="url(#logoGradient)"
+      letter-spacing="-1"
+    >
+      JobFlux
+    </text>
+  </g>
+</svg>
